@@ -1,0 +1,24 @@
+services:
+  foodhub-api:
+    build:
+      context: ./FoodHub
+      dockerfile: Dockerfile
+    ports:
+      - "5000:8080"
+    depends_on:
+      - foodhub-db
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=foodhub-db;Database=FoodHubDb;User Id=sa;Password=YourStrong@Passw0rd;TrustServerCertificate=True
+
+  foodhub-db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=YourStrong@Passw0rd
+    ports:
+      - "1433:1433"
+    volumes:
+      - foodhub-sqldata:/var/opt/mssql
+
+volumes:
+  foodhub-sqldata:
